@@ -82,9 +82,12 @@ Preparation time: Cooking times are right-skewed, with most recipes requiring re
 
 Number of ingredients: The median number of ingredients is 9, while the mean is approximately 9.07. Most recipes therefore contain around 9 ingredients, although some recipes require considerably more.
 
-[Insert your Plotly rating distribution here.]
-
-<iframe src="assets/rating-distribution.html" width="100%" height="500" frameborder="0"></iframe>
+<iframe
+  src="assets/rating-distribution.html"
+  width="800"
+  height="600"
+  frameborder="0"
+></iframe>
 
 ### Bivariate Analysis
 
@@ -92,9 +95,12 @@ I also examined relationships between pairs of numerical variables.
 
 One relationship I investigated was the relationship between average ratings and the number of steps in a recipe. The scatter plot shows how ratings vary across recipes with different levels of preparation complexity. The corresponding hypothesis test later in this project found very little evidence of a difference in average ratings between recipes with more and fewer steps.
 
-[Insert your Plotly rating vs. number of steps plot here.]
-
-<iframe src="assets/rating-vs-steps.html" width="100%" height="500" frameborder="0"></iframe>
+<iframe
+  src="assets/rating-vs-steps.html"
+  width="800"
+  height="600"
+  frameborder="0"
+></iframe>
 
 I also explored the relationship between calories and the number of ingredients. This comparison helped me understand how recipe complexity and nutritional characteristics vary together.
 
@@ -110,7 +116,7 @@ This comparison is important because it directly examines whether vegan-tagged r
 
 ## Assessment of Missingness
 
-### NMAR Analysis (REDO)
+### NMAR Analysis
 I believe that the rating column could potentially be Not Missing At Random (NMAR).
 
 One possible explanation is that users may be less likely to submit a rating when they feel indifferent about a recipe. For example, users who have a particularly positive or negative experience may be more motivated to leave feedback, while users with a neutral experience may choose not to rate the recipe.
@@ -128,9 +134,9 @@ I used permutation tests to investigate whether the probability of a rating bein
 
 First, I tested whether rating missingness depended on preparation time (minutes).
 
-Null hypothesis: The mean preparation time is the same for interactions with missing ratings and interactions with non-missing ratings.
+**Null hypothesis**: The mean preparation time is the same for interactions with missing ratings and interactions with non-missing ratings.
 
-Alternative hypothesis: The mean preparation time differs between the two groups.
+**Alternative hypothesis**: The mean preparation time differs between the two groups.
 
 Observed difference in means: Approximately 53.91 minutes.
 
@@ -138,11 +144,31 @@ P-value: 0.0020.
 
 Using a significance level of 0.05, I reject the null hypothesis. There is evidence that the missingness of ratings is associated with preparation time.
 
-[Insert your Plotly permutation distribution for rating missingness vs. minutes here.]
+<iframe
+  src="assets/rating-missingness-minutes.html"
+  width="800"
+  height="600"
+  frameborder="0"
+></iframe>
 
-<iframe src="assets/rating-missingness-minutes.html" width="100%" height="500" frameborder="0"></iframe>
+Second, I tested whether the missingness of reviews depended on the number of ingredients in a recipe.
 
-A second test is needed here: I still need to test whether the missingness of rating does not depend on at least one other variable. The test involving missing review values and n_ingredients does not establish this, because it investigates missingness in a different column.
+**Null hypothesis**: The mean number of ingredients is the same for recipes with missing reviews and recipes with non-missing reviews.
+
+**Alternative hypothesis**: The mean number of ingredients differs between recipes with missing reviews and recipes with non-missing reviews.
+
+Observed difference in means: 1.15.
+
+P-value: 0.17382617382617382.
+
+Using a significance level of 0.05, I fail to reject the null hypothesis. There is not enough evidence that the missingness of review is associated with the number of ingredients used in a recipe.
+
+<iframe
+  src="assets/review-missingness-num_ingredients.html"
+  width="800"
+  height="600"
+  frameborder="0"
+></iframe>
 
 ## Hypothesis Testing
 
