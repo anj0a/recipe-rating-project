@@ -344,9 +344,3 @@ Since the p-value of 0.2310 is greater than 0.05, I fail to reject the null hypo
 This does not prove that the model is perfectly fair. Rather, the test suggests that the observed difference in prediction errors between these two preparation-time groups could reasonably be explained by random variation.
 
 One additional limitation is that the model's RMSE is close to the RMSE of the simple predict-the-mean baseline. This suggests that the model may not be capturing much meaningful variation in recipe ratings, which also limits how much can be concluded from the fairness comparison.
-
-## possibility of error
-There may be biass/ skewness of the data rating because of many reasons:
-- maybe people who are vegan are the only ones reviewing vegan recipes, hence they tend to be more "normal"/ indifferent from non-vegan recipes
-- likewise for the other, people who arent vegan dont rate the recipe because there is no need to?
-- maybe the recipes are unintentionally vegan (aka the ingredientes used happen to not use any animal product, and therefore was 'vegan' coincidently)
