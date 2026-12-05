@@ -1,6 +1,6 @@
 # Do Vegan Recipes Get Lower Ratings?
 
-**By: **
+**By: Angelina Jo**
 
 ## Overview
 
@@ -18,7 +18,7 @@ In this project, I investigate the relationship between a vegan-labeled recipe w
 
 The two datasets I used from Food.com to investigate this question are:
 
-1. The ==recipes== data set, which contains 83782 rows and 12 columns with the following information:
+1. The `recipes` data set, which contains 83782 rows and 12 columns with the following information:
 
 | Column | Description |
 |:---|:---|
@@ -33,7 +33,7 @@ The two datasets I used from Food.com to investigate this question are:
 | `steps` | Text for recipe steps, in order |
 | `description` | User-provided description |
 
-2. The ==interactions== datset, which contains 731927 rows and 5 columns with the following user-interaction information:
+2. The `interactions` datset, which contains 731927 rows and 5 columns with the following user-interaction information:
 
 | Column | Description |
 |:---|:---|
@@ -49,17 +49,23 @@ To make it more convenient to analyze the following datasets, I made the followi
 
 1. Merged the recipes and interactions datasets together on recipe_id
 - This helps match unique recipes with their following user-interactions
+
 2. Handle missing ratings by replacing 0 as missing values (NaN).
 - Recipe ratings that has a rating of zero does not represent a valid rating on a scale of 1-5.
-3. Add 'avg_rating' column to the DataFrame
+
+3. Add `avg_rating` column to the DataFrame
 - I first calculated the average rating-per-recipe as a Series for each unique recipe and merged it into the main DataFrame.
-4. Converted the DataType on the =='tags'== and =='nutritions'== column
-- The =='tags'== colum contains values list-like strings. Therefore, I turned the strings to an actual list to make the following steps easier
-5. Add 'is_vegan' column to the DataFrame
+
+4. Converted the DataType on the `tags` and `nutritions` column
+- The `tags` colum contains values list-like strings. Therefore, I turned the strings to an actual list to make the following steps easier
+
+5. Add `is_vegan` column to the DataFrame
 - Using each recipe's tags, I created a boolean column that classifies a recipe as vegan if the tag contained the word 'vegan.'
-6. Add 'calories' column to the DataFrame
-- I used the 'nutritions' column in the DataFrame to extract the calories for each unique recipe
-7. Converting the 'date' and 'submitted' columns to DateTime
+
+6. Add `calories` column to the DataFrame
+- I used the `nutritions` column in the DataFrame to extract the calories for each unique recipe
+
+7. Converting the `date` and `submitted` columns to DateTime
 - I changed the datatype of these two columns so that they could be used for time-based analysis if needed
 
 After grouping, the modeling dataset contained 81,173 rated recipes.
@@ -287,17 +293,17 @@ Alternative hypothesis (H₁): The model has a higher RMSE for recipes requiring
 
 My test statistic was:
 
-RMSE: 35 or under
+RMSE(35-or-under) - RMSE (35+ minutes)
 
 The permutation test produced the following results:
 
-| Metric | RMSE |
+| Measurement | Result |
 |:---|:---|
-| `Cross-validation RMSE` | 0.6393 |
-| `Training RMSE` | 0.6331 |
-| `Testing RMSE` | 0.6552 |
-| `Baseline KNN testing RMSE` | 0.7109 |
-| `Predict-the-mean testing RMSE` | 0.6534 |
+| `RMSE for recipes over 35 minutes` | 0.6590 |
+| `RMSE for recipes of 35 minutes or less` | 0.6464 |
+| `Observed RMSE difference` | 0.0126|
+| `P-value` | 0.2310 |
+| `Significance level` | 0.05 |
 
 The model had a slightly higher RMSE for recipes requiring more than 35 minutes. However, the observed difference was small, approximately 0.013 rating points.
 
