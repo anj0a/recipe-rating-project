@@ -1,1 +1,1 @@
-# Recipe Ratings: Do more steps mean better reviews?
+# Analyzing Recipe Ratings in Relationship to Vegan Recipes
