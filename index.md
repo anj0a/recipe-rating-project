@@ -69,6 +69,7 @@ To make it more convenient to analyze the following datasets, I made the followi
 - I changed the datatype of these two columns so that they could be used for time-based analysis if needed
 
 After grouping, the modeling dataset contained 234429 rated recipes with 12 columns:
+
 |   recipe_id |   minutes |   contributor_id | submitted           |   n_steps |   n_ingredients |          user_id | date                |   rating |   avg_rating | is_vegan   |   calories |
 |------------:|----------:|-----------------:|:--------------------|----------:|----------------:|-----------------:|:--------------------|---------:|-------------:|:-----------|-----------:|
 |      333281 |        40 |           985201 | 2008-10-27 00:00:00 |        10 |               9 | 386585           | 2008-11-19 00:00:00 |        4 |            4 | False      |      138.4 |
