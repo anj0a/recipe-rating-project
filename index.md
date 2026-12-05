@@ -8,9 +8,7 @@ This project focuses on relationship between ratings of a recipe and the recipe 
 
 ## Introduction
 
-Something that I realized when talking to a friend was how hard it was to find a 'vegan friendly' option when it comes to eating outdoors, so they would often result in cooking at home for themselves. And when they do find a 'vegan' friendly option, it turns out that the recipe doesn't taste too good. 
-
-Roughly 13.4 million people in the U.S population idenitifies as vegan as of 2026, but since they only make up 4% of the population, there aren't many inclusive restraunts that acommidate for this need. And because of this underrepresentation, there are also some stigmatism/stereotypes that surrounds around being vegan. (+ the idea of how vegan food is 'dry/cardoboard' like)
+Finding appealing vegan food options can sometimes be challenging. People who follow a vegan diet may have fewer options when eating out, leading them to prepare more meals at home. However, there is a common perception that vegan food is less flavorful or enjoyable than non-vegan food.
 
 Therefore, the main question I explore is whether **recipes tagged as vegan receive lower average ratings than recipes that are not tagged as vegan?**
 
